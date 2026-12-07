@@ -1,14 +1,8 @@
-﻿# Pruebas Unitarias - MFC - PFY2202
+﻿# Viajes MFC – Semana 7
 
-Proyecto desarrollado para la asignatura **Desarrollo Frontend II - PFY2202**, correspondiente a la actividad de la **Semana 6**.
+Proyecto desarrollado para la asignatura **Desarrollo Frontend II – PFY2202**.
 
-## Descripción
-
-Aplicación frontend de una agencia de viajes desarrollada con React y Vite.
-
-El proyecto permite consultar destinos turísticos de Chile, vuelos y hoteles, incorporando servicios REST y GraphQL simulados.
-
-Durante esta etapa se implementaron pruebas unitarias y de integración utilizando Jest, React Testing Library y MSW.
+En esta actividad se implementaron pruebas unitarias, pruebas de integración y pruebas End-to-End sobre la aplicación **Viajes MFC**, utilizando Jest, React Testing Library, Mock Service Worker y Cypress.
 
 ## Tecnologías utilizadas
 
@@ -18,75 +12,117 @@ Durante esta etapa se implementaron pruebas unitarias y de integración utilizan
 - React Router
 - Apollo Client
 - GraphQL
-- MSW
 - Jest
 - React Testing Library
+- Mock Service Worker (MSW)
+- Cypress
 
-## Funcionalidades principales
+## Pruebas unitarias e integración
 
-- Página de inicio
-- Listado de destinos
-- Detalle de destinos
-- Consulta de vuelos
-- Consulta de hoteles
-- Navegación mediante React Router
-- Simulación de errores REST
-- Simulación de errores GraphQL
-- Página 404
-- Estados de carga y error
+Se utilizaron **Jest** y **React Testing Library** para verificar componentes, páginas, rutas, hooks y servicios de la aplicación.
 
-## Pruebas implementadas
+Resultado final:
 
-- Componentes de destinos
-- Componentes de vuelos
-- Componentes de hoteles
-- Página de inicio
-- Página de destinos
-- Detalle de destino
-- Página 404
-- Estados de carga
-- Errores de servicios
-- Actualización y reintento de consultas
-- Cambio entre pestañas de vuelos y hoteles
-- Integraciones REST mediante MSW
-- Integraciones GraphQL mediante MSW
-- Simulación de errores REST y GraphQL
+- 14 suites de pruebas aprobadas
+- 43 pruebas aprobadas
+- 0 pruebas fallidas
 
-## Resultados de pruebas
+## Cobertura de código
 
-- 8 suites de pruebas aprobadas
-- 22 tests aprobados
-- 0 tests fallidos
-
-### Cobertura
+La cobertura final obtenida con Jest fue:
 
 | Métrica | Cobertura |
 |---|---:|
-| Statements | 65.15% |
-| Branches | 60.00% |
-| Functions | 69.44% |
-| Lines | 65.64% |
+| Statements | 97.74% |
+| Branches | 85.00% |
+| Functions | 97.22% |
+| Lines | 97.72% |
 
-La cobertura total supera el 50% solicitado para la actividad.
+La cobertura supera el 90% en Statements, Functions y Lines.
 
-## Comandos
+## Mock Service Worker
 
-- Instalar dependencias: npm install
-- Ejecutar proyecto: npm run dev
-- Generar producción: npm run build
-- Ejecutar pruebas: npm test
-- Ejecutar cobertura: npm run test:coverage
+Se utilizó **MSW** para simular las respuestas de los servicios REST y GraphQL utilizados por la aplicación.
 
-## GitHub Pages
+Los mocks permiten probar:
 
-https://miliduoc.github.io/pruebas-unitarias-MFC-PFY2202/
+- Obtención correcta de destinos.
+- Respuestas HTTP con error.
+- Consultas GraphQL.
+- Simulación de errores GraphQL.
+- Manejo de errores de conexión.
+
+## Pruebas End-to-End con Cypress
+
+Se configuró **Cypress** para comprobar los principales flujos de navegación e interacción de un usuario.
+
+Se implementaron 4 pruebas E2E:
+
+1. Visualización de la página principal y navegación hacia Destinos.
+2. Carga de destinos y acceso al detalle de San Pedro de Atacama.
+3. Cambio entre las opciones de vuelos y hoteles.
+4. Simulación de un error GraphQL y visualización de la opción de reintento.
+
+Resultado:
+
+- 4 pruebas E2E aprobadas.
+- 0 pruebas E2E fallidas.
+
+## Ejecutar el proyecto
+
+Instalar dependencias:
+
+```bash
+npm install
+```
+
+Ejecutar la aplicación:
+
+```bash
+npm run dev
+```
+
+## Ejecutar pruebas Jest
+
+```bash
+npm test
+```
+
+## Ejecutar cobertura
+
+```bash
+npm run test:coverage
+```
+
+## Ejecutar Cypress
+
+Con la aplicación ejecutándose en otra terminal:
+
+```bash
+npx cypress open
+```
+
+Luego seleccionar:
+
+```text
+E2E Testing
+```
+
+y ejecutar:
+
+```text
+cypress/e2e/viajes.cy.js
+```
 
 ## Repositorio
 
-https://github.com/MiliDuoc/pruebas-unitarias-MFC-PFY2202
+GitHub:
+
+https://github.com/MiliDuoc/pruebas-e2e-MFC-PFY2202
 
 ## Autor
 
-Militza Fernández
+**Militza Fernández**
 
-Desarrollo Frontend II - PFY2202
+Asignatura: Desarrollo Frontend II  
+Sigla: PFY2202
